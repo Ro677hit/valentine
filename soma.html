@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, mona ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: rgba(255,255,255,0.8);
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #e91e63;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .love-message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #e91e63, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(233,30,99,0.3);
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(233,30,99,0.4);
+        }
+
+        .surprise-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+
+        .surprise-box.show {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .hearts-explosion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .heart-explosion {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b6b;
+            pointer-events: none;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2) rotate(180deg) translate(var(--dx), var(--dy));
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 2rem 1.5rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div id="heartsContainer"></div>
+
+    <div class="container">
+        <div class="photo-frame" id="photoFrame">💕</div>
+        <h1 class="title">Happy Valentine's Day!</h1>
+        <p class="subtitle">To my beautiful [soma biswas]</p>
+        
+        <div class="love-message">
+            Every day with you feels like Valentine's Day. 
+            You make my world brighter, my heart fuller, 
+            and my life complete. I love you more 
+            than words can express! 💝
+        </div>
+
+        <button class="cta-button" onclick="showSurprise()">💝 Click for Your Surprise! 💝</button>
+        
+        <div class="surprise-box" id="surpriseBox">
+            <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 1rem;">I Love You Forever! 🌹</h2>
+            <p style="font-size: 1.3rem; line-height: 1.6;">
+                Let's make more unforgettable memories together. 
+                Dinner tonight? 7 PM? Just you and me. ✨
+            </p>
+            <div style="margin-top: 1.5rem; font-size: 1.5rem;">
+                💋💋💋
+            </div>
+        </div>
+    </div>
+
+    <div class="hearts-explosion" id="heartsExplosion"></div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['💖', '💕', '💗', '💝', '❤️'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.getElementById('heartsContainer').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        // Generate floating hearts continuously
+        setInterval(createFloatingHeart, 300);
+
+        // Show surprise
+        function showSurprise() {
+            const surpriseBox = document.getElementById('surpriseBox');
+            const photoFrame = document.getElementById('photoFrame');
+            
+            surpriseBox.classList.add('show');
+            
+            // Change photo frame to hearts
+            photoFrame.innerHTML = '💖💖💖';
+            
+            // Hearts explosion
+            createHeartsExplosion();
+            
+            // Play sound (optional - uncomment if you want)
+            // playLoveSound();
+        }
+
+        // Hearts explosion effect
+        function createHeartsExplosion() {
+            const container = document.getElementById('heartsExplosion');
+            const hearts = ['💖', '💕', '💗', '💝', '❤️'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart-explosion';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+                    heart.style.setProperty('--dy', (Math.random() - 0.5) * 200 + 'px');
+                    container.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 1000);
+                }, i * 50);
+            }
+        }
+
+        // Optional: Add your photo (replace the emoji in photoFrame)
+        // document.getElementById('photoFrame').style.backgroundImage = 'url("your-photo.jpg")';
+        // document.getElementById('photoFrame').style.backgroundSize = 'cover';
+
+        // Personalize it!
+        // Change "[Her Name]" in the HTML to her actual name
+        // Add your own special message in the love-message div
+        // Replace the photo-frame emoji with a photo of you two
+    </script>
+</body>
+</html>
